@@ -82,5 +82,117 @@
         5.35
       ]
     }
+  },
+  {
+    "code": "RU-0401",
+    "site": "Kolda-04",
+    "espece": "Apis mellifera",
+    "actif": true,
+    "tags": [
+      "scenario-senegal"
+    ],
+    "position": {
+      "type": "Point",
+      "coordinates": [
+        -14.9408,
+        12.8958
+      ]
+    }
+  },
+  {
+    "code": "RU-0402",
+    "site": "Tambacounda-01",
+    "espece": "Apis mellifera",
+    "actif": true,
+    "tags": [
+      "scenario-senegal"
+    ],
+    "position": {
+      "type": "Point",
+      "coordinates": [
+        -13.6672,
+        13.7689
+      ]
+    }
+  },
+  {
+    "code": "RU-0403",
+    "site": "Fatick-01",
+    "espece": "Apis mellifera",
+    "actif": true,
+    "tags": [
+      "scenario-senegal"
+    ],
+    "position": {
+      "type": "Point",
+      "coordinates": [
+        -16.4104,
+        14.3393
+      ]
+    }
+  },
+  {
+    "code": "RU-0404",
+    "site": "Kaffrine-01",
+    "espece": "Apis mellifera",
+    "actif": true,
+    "tags": [
+      "scenario-senegal"
+    ],
+    "position": {
+      "type": "Point",
+      "coordinates": [
+        -15.5461,
+        14.1033
+      ]
+    }
+  },
+  {
+    "code": "RU-0405",
+    "site": "Sedhiou-01",
+    "espece": "Apis mellifera",
+    "actif": true,
+    "tags": [
+      "scenario-senegal"
+    ],
+    "position": {
+      "type": "Point",
+      "coordinates": [
+        -15.5,
+        12.7333
+      ]
+    }
+  },
+  {
+    "code": "RU-0406",
+    "site": "Kaolack-01",
+    "espece": "Apis mellifera",
+    "actif": true,
+    "tags": [
+      "scenario-senegal"
+    ],
+    "position": {
+      "type": "Point",
+      "coordinates": [
+        -16.1333,
+        14.0833
+      ]
+    }
+  },
+  {
+    "code": "RU-0407",
+    "site": "Ziguinchor-01",
+    "espece": "Apis mellifera",
+    "actif": true,
+    "tags": [
+      "scenario-senegal"
+    ],
+    "position": {
+      "type": "Point",
+      "coordinates": [
+        -16.27,
+        12.56
+      ]
+    }
   }
 ]

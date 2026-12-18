@@ -1,0 +1,19 @@
+
+==================================
+ VERIFICATION DES DONNEES QUEENBEE
+==================================
+
+hives : 12 / 12 documents
+inspections : 12 / 12 documents
+measures : 24 / 24 documents
+
+Dates BSON :
+Inspections avec date incorrecte : 0
+Mesures avec date incorrecte     : 0
+
+Positions GeoJSON incorrectes : 0
+Inspections contenant 'frelon' : 1
+
+==================================
+VERIFICATION REUSSIE
+==================================

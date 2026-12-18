@@ -1,0 +1,434 @@
+[
+  {
+    _id: 'J1-DEMO-001',
+    actif: true,
+    code: 'J1-DEMO-001',
+    espece: 'Apis mellifera',
+    position: {
+      type: 'Point',
+      coordinates: [
+        -14.951,
+        12.881
+      ]
+    },
+    site: 'Kolda-03',
+    tags: [
+      'ombre'
+    ]
+  },
+  {
+    _id: 'J1-DEMO-002',
+    actif: false,
+    code: 'J1-DEMO-002',
+    espece: 'Apis mellifera',
+    position: {
+      type: 'Point',
+      coordinates: [
+        -14.97,
+        12.9
+      ]
+    },
+    site: 'Kolda-03',
+    tags: [
+      'soleil'
+    ]
+  },
+  {
+    _id: 'J1-DEMO-003',
+    actif: true,
+    code: 'J1-DEMO-003',
+    espece: 'Apis mellifera',
+    position: {
+      type: 'Point',
+      coordinates: [
+        -6.45,
+        6.87
+      ]
+    },
+    site: 'Daloa-01',
+    tags: [
+      'proche-eau',
+      'vallée'
+    ]
+  }
+]
+Inspection créée et consultée
+{
+  _id: ObjectId('6b23e9b934879e393246d937'),
+  ruche_id: 'J1-DEMO-001',
+  date: ISODate('2026-12-16T12:00:00.000Z'),
+  etat: 'bon',
+  observations: [
+    {
+      type: 'note',
+      texte: 'Exercice Jour 1'
+    }
+  ]
+}
+Inspection après modification
+{
+  _id: ObjectId('6b23e9b934879e393246d937'),
+  ruche_id: 'J1-DEMO-001',
+  date: ISODate('2026-12-16T12:00:00.000Z'),
+  etat: 'surveillance',
+  observations: [
+    {
+      type: 'note',
+      texte: 'Exercice Jour 1'
+    }
+  ]
+}
+Inspection supprimée (deleteOne)
+1. Mesures à partir de 35 °C
+[
+  {
+    _id: 'j1-seed-1',
+    date: ISODate('2026-12-16T09:00:00.000Z'),
+    humidite: 63,
+    poids_kg: 28.6,
+    ruche_id: 'RU-0142',
+    temperature: 35.1
+  },
+  {
+    _id: 'j1-seed-2',
+    date: ISODate('2026-12-16T10:00:00.000Z'),
+    humidite: 61,
+    poids_kg: 28.8,
+    ruche_id: 'RU-0142',
+    temperature: 36.2
+  },
+  {
+    _id: 'j1-seed-5',
+    date: ISODate('2026-12-17T08:00:00.000Z'),
+    humidite: 64,
+    poids_kg: 31.5,
+    ruche_id: 'RU-0201',
+    temperature: 35
+  },
+  {
+    _id: 'j1-seed-6',
+    date: ISODate('2026-12-17T09:00:00.000Z'),
+    humidite: 62,
+    poids_kg: 31.7,
+    ruche_id: 'RU-0201',
+    temperature: 35.4
+  },
+  {
+    _id: 'j1-seed-7',
+    date: ISODate('2026-12-17T10:00:00.000Z'),
+    humidite: 48,
+    poids_kg: 18.2,
+    ruche_id: 'RU-0202',
+    temperature: 39.5
+  }
+]
+2. Inspections critiques ou à surveiller
+[
+  {
+    _id: 'j1-seed-1',
+    date: ISODate('2026-12-16T10:30:00.000Z'),
+    etat: 'surveillance',
+    observations: [
+      {
+        type: 'couvain',
+        etat: 'irregulier'
+      },
+      {
+        type: 'varroa',
+        niveau: 5,
+        photos: [
+          'varroa_0143_01.jpg',
+          'varroa_0143_02.jpg'
+        ]
+      },
+      {
+        type: 'note',
+        texte: 'Controle recommande dans une semaine'
+      }
+    ],
+    ruche_id: 'RU-0143'
+  },
+  {
+    _id: 'j1-seed-3',
+    date: ISODate('2026-12-17T11:00:00.000Z'),
+    etat: 'critique',
+    observations: [
+      {
+        type: 'varroa',
+        niveau: 8,
+        photos: [
+          'varroa_0202.jpg'
+        ]
+      },
+      {
+        type: 'note',
+        texte: 'Intervention necessaire'
+      }
+    ],
+    ruche_id: 'RU-0202'
+  },
+  {
+    _id: 'j1-seed-6',
+    date: ISODate('2026-12-16T10:00:00.000Z'),
+    etat: 'surveillance',
+    observations: [
+      {
+        type: 'varroa',
+        niveau: 3
+      },
+      {
+        type: 'note',
+        texte: 'Inspection simulée pour le site de Tambacounda.'
+      }
+    ],
+    ruche_id: 'RU-0402'
+  },
+  {
+    _id: 'j1-seed-9',
+    date: ISODate('2026-12-16T10:00:00.000Z'),
+    etat: 'surveillance',
+    observations: [
+      {
+        type: 'varroa',
+        niveau: 2
+      },
+      {
+        type: 'note',
+        texte: 'Inspection simulée pour le site de Sédhiou.'
+      }
+    ],
+    ruche_id: 'RU-0405'
+  }
+]
+3. Inspections avec une observation varroa de niveau ≥ 5
+[
+  {
+    _id: 'j1-seed-1',
+    date: ISODate('2026-12-16T10:30:00.000Z'),
+    etat: 'surveillance',
+    observations: [
+      {
+        type: 'couvain',
+        etat: 'irregulier'
+      },
+      {
+        type: 'varroa',
+        niveau: 5,
+        photos: [
+          'varroa_0143_01.jpg',
+          'varroa_0143_02.jpg'
+        ]
+      },
+      {
+        type: 'note',
+        texte: 'Controle recommande dans une semaine'
+      }
+    ],
+    ruche_id: 'RU-0143'
+  },
+  {
+    _id: 'j1-seed-3',
+    date: ISODate('2026-12-17T11:00:00.000Z'),
+    etat: 'critique',
+    observations: [
+      {
+        type: 'varroa',
+        niveau: 8,
+        photos: [
+          'varroa_0202.jpg'
+        ]
+      },
+      {
+        type: 'note',
+        texte: 'Intervention necessaire'
+      }
+    ],
+    ruche_id: 'RU-0202'
+  },
+  {
+    _id: 'j1-seed-8',
+    date: ISODate('2026-12-16T10:00:00.000Z'),
+    etat: 'bon',
+    observations: [
+      {
+        type: 'varroa',
+        niveau: 5
+      },
+      {
+        type: 'note',
+        texte: 'Inspection simulée pour le site de Kaffrine.'
+      }
+    ],
+    ruche_id: 'RU-0404'
+  }
+]
+4. Trois dernières mesures de RU-0142
+[
+  {
+    date: ISODate('2026-12-16T10:00:00.000Z'),
+    poids_kg: 28.8
+  },
+  {
+    date: ISODate('2026-12-16T09:00:00.000Z'),
+    poids_kg: 28.6
+  },
+  {
+    date: ISODate('2026-12-16T08:00:00.000Z'),
+    poids_kg: 28.4
+  }
+]
+{
+  'x: null': [
+    'absent',
+    'null'
+  ],
+  existe: [
+    'null',
+    'renseigne'
+  ],
+  absent: [
+    'absent'
+  ],
+  'null BSON': [
+    'null'
+  ]
+}
+Mesures générées : 115200
+[
+  {
+    _id: {
+      site: 'Fatick-01',
+      position: {
+        type: 'Point',
+        coordinates: [
+          -16.4104,
+          14.3393
+        ]
+      }
+    },
+    ruches: 29
+  },
+  {
+    _id: {
+      site: 'Kaffrine-01',
+      position: {
+        type: 'Point',
+        coordinates: [
+          -15.5461,
+          14.1033
+        ]
+      }
+    },
+    ruches: 29
+  },
+  {
+    _id: {
+      site: 'Kaolack-01',
+      position: {
+        type: 'Point',
+        coordinates: [
+          -16.1333,
+          14.0833
+        ]
+      }
+    },
+    ruches: 28
+  },
+  {
+    _id: {
+      site: 'Kolda-03',
+      position: {
+        type: 'Point',
+        coordinates: [
+          -14.95,
+          12.88
+        ]
+      }
+    },
+    ruches: 200
+  },
+  {
+    _id: {
+      site: 'Kolda-04',
+      position: {
+        type: 'Point',
+        coordinates: [
+          -14.9408,
+          12.8958
+        ]
+      }
+    },
+    ruches: 29
+  },
+  {
+    _id: {
+      site: 'Sedhiou-01',
+      position: {
+        type: 'Point',
+        coordinates: [
+          -15.5,
+          12.7333
+        ]
+      }
+    },
+    ruches: 28
+  },
+  {
+    _id: {
+      site: 'Tambacounda-01',
+      position: {
+        type: 'Point',
+        coordinates: [
+          -13.6672,
+          13.7689
+        ]
+      }
+    },
+    ruches: 29
+  },
+  {
+    _id: {
+      site: 'Ziguinchor-01',
+      position: {
+        type: 'Point',
+        coordinates: [
+          -16.27,
+          12.56
+        ]
+      }
+    },
+    ruches: 28
+  }
+]
+{"version":"avant","stages":["SORT","COLLSCAN"],"docs":115200,"keys":0,"returned":20,"ms":25}
+{"version":"après","stages":["LIMIT","FETCH","IXSCAN"],"docs":20,"keys":20,"returned":20,"ms":1}
+Recherche géographique dans un rayon de 5 km
+[
+  {
+    code: 'RU-0142',
+    site: 'Kolda-03'
+  },
+  {
+    code: 'J1-DEMO-001',
+    site: 'Kolda-03'
+  },
+  {
+    code: 'RU-0143',
+    site: 'Kolda-03'
+  },
+  {
+    code: 'RU-0401',
+    site: 'Kolda-04'
+  },
+  {
+    code: 'J1-DEMO-002',
+    site: 'Kolda-03'
+  }
+]
+Recherche textuelle : frelon
+[
+  {
+    etat: 'bon',
+    ruche_id: 'RU-0142'
+  }
+]

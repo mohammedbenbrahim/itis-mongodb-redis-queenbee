@@ -6,8 +6,13 @@ set -Eeuo pipefail
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$PROJECT_DIR"
 
-CONTAINER="queenbee-mongodb"
-DATABASE="queenbee"
+CONTAINER="${MONGO_CONTAINER:-queenbee-mongodb}"
+DATABASE="${MONGO_DB:-queenbee}"
+MODE="${1:-}"
+if [[ "$#" -gt 1 || ( -n "$MODE" && "$MODE" != "--add-missing" ) ]]; then
+    echo "Usage : $0 [--add-missing]" >&2
+    exit 2
+fi
 
 echo "=========================================="
 echo " IMPORTATION DES DONNEES QUEENBEE"
@@ -26,6 +31,29 @@ if [[ "$(docker inspect -f '{{.State.Running}}' "$CONTAINER" 2>/dev/null || true
     echo "ERREUR : le conteneur MongoDB n'est pas démarré."
     echo "Lancez d'abord : docker compose up -d"
     exit 1
+fi
+
+if [[ "$MODE" == "--add-missing" ]]; then
+    for name in hives inspections measures; do
+        {
+            printf 'const source = '
+            cat "data/$name.json"
+            printf ';\nconst name = "%s";\n' "$name"
+            cat <<'JS'
+const collection = db.getCollection(name);
+let added = 0;
+for (const row of source) {
+    if (row.date) row.date = new Date(row.date);
+    const key = name === "hives"
+        ? { code: row.code }
+        : { ruche_id: row.ruche_id, date: row.date };
+    added += collection.updateOne(key, { $setOnInsert: row }, { upsert: true }).upsertedCount;
+}
+print(name + " : " + added + " document(s) ajouté(s), total " + collection.countDocuments());
+JS
+        } | docker exec -i "$CONTAINER" mongosh "$DATABASE" --quiet --file /dev/stdin
+    done
+    exit 0
 fi
 
 echo ""

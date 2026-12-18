@@ -1,7 +1,7 @@
 const expected = {
-    hives: 5,
-    inspections: 5,
-    measures: 10
+    hives: 12,
+    inspections: 12,
+    measures: 24
 };
 
 let errors = 0;

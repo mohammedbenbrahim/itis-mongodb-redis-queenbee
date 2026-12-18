@@ -91,5 +91,110 @@
         "texte": "Bonne activite de la colonie"
       }
     ]
+  },
+  {
+    "ruche_id": "RU-0401",
+    "date": "2026-12-16T10:00:00Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "varroa",
+        "niveau": 2
+      },
+      {
+        "type": "note",
+        "texte": "Inspection simulée pour le site de Kolda."
+      }
+    ]
+  },
+  {
+    "ruche_id": "RU-0402",
+    "date": "2026-12-16T10:00:00Z",
+    "etat": "surveillance",
+    "observations": [
+      {
+        "type": "varroa",
+        "niveau": 3
+      },
+      {
+        "type": "note",
+        "texte": "Inspection simulée pour le site de Tambacounda."
+      }
+    ]
+  },
+  {
+    "ruche_id": "RU-0403",
+    "date": "2026-12-16T10:00:00Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "varroa",
+        "niveau": 4
+      },
+      {
+        "type": "note",
+        "texte": "Inspection simulée pour le site de Fatick."
+      }
+    ]
+  },
+  {
+    "ruche_id": "RU-0404",
+    "date": "2026-12-16T10:00:00Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "varroa",
+        "niveau": 5
+      },
+      {
+        "type": "note",
+        "texte": "Inspection simulée pour le site de Kaffrine."
+      }
+    ]
+  },
+  {
+    "ruche_id": "RU-0405",
+    "date": "2026-12-16T10:00:00Z",
+    "etat": "surveillance",
+    "observations": [
+      {
+        "type": "varroa",
+        "niveau": 2
+      },
+      {
+        "type": "note",
+        "texte": "Inspection simulée pour le site de Sédhiou."
+      }
+    ]
+  },
+  {
+    "ruche_id": "RU-0406",
+    "date": "2026-12-16T10:00:00Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "varroa",
+        "niveau": 3
+      },
+      {
+        "type": "note",
+        "texte": "Inspection simulée pour le site de Kaolack."
+      }
+    ]
+  },
+  {
+    "ruche_id": "RU-0407",
+    "date": "2026-12-16T10:00:00Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "varroa",
+        "niveau": 4
+      },
+      {
+        "type": "note",
+        "texte": "Inspection simulée pour le site de Ziguinchor."
+      }
+    ]
   }
 ]
